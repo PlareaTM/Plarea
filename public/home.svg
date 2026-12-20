@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <clipPath id="clip0">
+      <rect width="24" height="24"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip0)">
+    <g transform="translate(3, 3)">
+      <path d="M0 7L9 0L18 7L18 18L12 18L12 11L6 11L6 18L0 18L0 7Z" fill="none" stroke="#F6F8F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M0 7L-0.55 6.29C-0.77 6.46 -0.9 6.72 -0.9 7L0 7ZM9 0L9.55 -0.71C9.23 -0.96 8.77 -0.96 8.45 -0.71L9 0ZM18 7L18.9 7C18.9 6.72 18.77 6.46 18.55 6.29L18 7ZM18 18L18 18.9C18.5 18.9 18.9 18.5 18.9 18L18 18ZM12 18L11.1 18C11.1 18.5 11.5 18.9 12 18.9L12 18ZM12 11L12.9 11C12.9 10.5 12.5 10.1 12 10.1L12 11ZM6 11L6 10.1C5.5 10.1 5.1 10.5 5.1 11L6 11ZM6 18L6 18.9C6.5 18.9 6.9 18.5 6.9 18L6 18ZM0 18L-0.9 18C-0.9 18.5 -0.5 18.9 0 18.9L0 18ZM0 7L0.55 7.71L9.55 0.71L9 0L8.45 -0.71L-0.55 6.29L0 7ZM9 0L8.45 0.71L17.45 7.71L18 7L18.55 6.29L9.55 -0.71L9 0ZM18 7L17.1 7L17.1 18L18 18L18.9 18L18.9 7L18 7ZM18 18L18 17.1L12 17.1L12 18L12 18.9L18 18.9L18 18ZM12 18L12.9 18L12.9 11L12 11L11.1 11L11.1 18L12 18ZM12 11L12 10.1L6 10.1L6 11L6 11.9L12 11.9L12 11ZM6 11L5.1 11L5.1 18L6 18L6.9 18L6.9 11L6 11ZM6 18L6 17.1L0 17.1L0 18L0 18.9L6 18.9L6 18ZM0 18L0.9 18L0.9 7L0 7L-0.9 7L-0.9 18L0 18Z" fill="#F6F8F9" stroke="none"/>
+    </g>
+  </g>
+</svg>
