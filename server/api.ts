@@ -36,7 +36,7 @@ export function api(env: NodeJS.ProcessEnv, store: Store, secure = false) {
       // Recheck authentication and booking availability after a competing write.
       async function apply(retries: number): Promise<void> {
         accessingStore = true
-        const snapshot = await store.read()
+        const snapshot = await store.read(req.method === 'POST')
         accessingStore = false
         const { state, sessions } = snapshot
         const now = Date.now()

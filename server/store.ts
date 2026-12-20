@@ -8,7 +8,7 @@ export type Snapshot = {
   version: string
 }
 export type Store = {
-  read(): Promise<Snapshot>
+  read(forUpdate: boolean): Promise<Snapshot>
   write(snapshot: Snapshot): Promise<void>
 }
 export class Conflict extends Error {}
