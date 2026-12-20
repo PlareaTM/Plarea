@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict'
+
+export async function regressions({ browser, baseURL, env, click, visible, shot }) {
+  const ctx = await browser.newContext({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+  })
+  const p = await ctx.newPage()
+  const errors = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  p.setDefaultTimeout(7500)
+  const post = async (data) =>
+    ctx.request.post('/api', { headers: { origin: new URL(baseURL).origin }, data })
+  const db = async () => await (await ctx.request.get('/api')).json()
+  const day = new Date(Date.now() + 8 * 86400000).toISOString().slice(0, 10)
+  const login = async () => {
+    await p.getByLabel('Номер телефона').fill('+' + env.DEMO_PHONE)
+    await click(p, 'Получить код')
+    await p.getByLabel('Код').fill(env.DEMO_CODE)
+    await click(p, 'Войти')
+  }
+  await p.goto('/games/new/')
+  await visible(p, 'Вход в Plarea')
+  await p.goto('/venues/2')
+  await p.getByLabel('Добавить в избранное Arena Sport').click()
+  await login()
+  await p.getByLabel('Убрать из избранного Arena Sport').waitFor()
+  await click(p, 'Показать утро')
+  await click(p, '09:00')
+  await click(p, 'Скрыть утро')
+  assert.equal(await p.getByText('Забронировать').isEnabled(), false)
+  await click(p, 'Показать утро')
+  assert.equal(await p.getByText('Забронировать').isEnabled(), true)
+  await p.goto('/venues/2/checkout?start=19&duration=-1&day=' + day)
+  await visible(p, 'Параметры брони недоступны')
+  await p.goto('/account/profile')
+  await p.getByLabel('Выйти').click()
+  await p.waitForURL(baseURL)
+  await p.goto('/games/friendly')
+  await click(p, 'Присоединиться')
+  await login()
+  await visible(p, 'Вы в команде')
+  console.log('Действия после входа и повторная авторизация на телефоне — ОК')
+  await p.goto('/venues/3?field=2&start=17&duration=1.5&day=' + day)
+  await click(p, 'Забронировать')
+  await click(p, 'Подтвердить за 90 BYN')
+  await visible(p, 'Заявка отправлена')
+  const id = p.url().split('/').pop()
+  const decision = { action: 'decide', id, accept: false }
+  assert.equal((await post(decision)).ok(), false)
+  assert.ok(
+    (
+      await post({ action: 'login', role: 'admin', login: env.DEMO_ADMIN, password: env.DEMO_PASSWORD })
+    ).ok(),
+  )
+  assert.ok((await post(decision)).ok())
+  assert.equal((await post({ ...decision, accept: true })).ok(), false)
+  await p.reload()
+  await click(p, 'Выбрать другое время')
+  assert.equal(await p.getByLabel('Корт').inputValue(), 'Корт № 2')
+  assert.equal(await p.getByLabel('Дата', { exact: true }).inputValue(), day)
+  assert.equal(await p.getByLabel('Продолжительность').inputValue(), '1.5')
+  assert.equal(await p.locator('.times .primary').textContent(), '17:00')
+  await shot(p, 'court-retry')
+  const slot = { action: 'request', day, venue: 3, field: 2, start: 17, end: 18.5, rate: 60 }
+  const responses = await Promise.all([post(slot), post(slot), post({ ...slot, field: 1 })])
+  assert.equal(responses.slice(0, 2).filter((r) => r.ok()).length, 1)
+  assert.equal(responses[2].ok(), true)
+  assert.equal(
+    (await db()).bookings.filter((b) => b.day === day && b.venue === 3 && b.status === 'pending').length,
+    2,
+  )
+  console.log('Одновременные заявки, два корта и сохранение выбора после отказа — ОК')
+  await p.goto('/admin')
+  await click(p, 'Месяц')
+  assert.equal(await p.locator('.month button').count(), 42)
+  await p.locator('.month .active').click()
+  await p.locator('.single').waitFor()
+  await click(p, 'Неделя')
+  await p.locator('.week').waitFor()
+  await click(p, 'Настройки')
+  await p.getByLabel('Название').fill('Tennis Club Минск')
+  await click(p, 'Сохранить')
+  await visible(p, 'Площадка с таким названием уже есть')
+  await p.getByLabel('Название').fill('Тестовое поле')
+  await p.getByLabel('Шаг бронирования').selectOption('30')
+  await click(p, 'Сохранить')
+  await visible(p, 'Настройки сохранены')
+  await p.goto('/games/new')
+  await p.getByLabel('Начало').selectOption('19.5')
+  await click(p, 'Опубликовать')
+  await click(p, 'Вернуться к играм')
+  await p.getByText('Футбол · Тестовое поле', { exact: true }).first().waitFor()
+  assert.ok((await db()).games.every((g) => g.venue !== 'Манеж «Титан»'))
+  await p.goto('/admin')
+  await p.getByLabel('Выйти').click()
+  await visible(p, 'Вход в Plarea')
+  const session = await db()
+  assert.equal(session.player, true)
+  assert.equal(session.admin, false)
+  assert.deepEqual(errors, [])
+  await ctx.close()
+  console.log('Календарь, шаг в 30 минут, переименование площадки и раздельный выход — ОК')
+}

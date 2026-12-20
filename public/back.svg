@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <clipPath id="clip0">
+      <rect width="24" height="24"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip0)">
+    <g transform="translate(3, 5)">
+      <path d="M18 7L0 7L7 0M0 7L7 14" fill="none" stroke="#F6F8F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 7.9C18.5 7.9 18.9 7.5 18.9 7C18.9 6.5 18.5 6.1 18 6.1L18 7L18 7.9ZM0 7L-0.64 6.36C-0.99 6.72 -0.99 7.28 -0.64 7.64L0 7ZM7.64 0.64C7.99 0.28 7.99 -0.28 7.64 -0.64C7.28 -0.99 6.72 -0.99 6.36 -0.64L7 0L7.64 0.64ZM6.36 14.64C6.72 14.99 7.28 14.99 7.64 14.64C7.99 14.28 7.99 13.72 7.64 13.36L7 14L6.36 14.64ZM18 7L18 6.1L0 6.1L0 7L0 7.9L18 7.9L18 7ZM7 0L6.36 -0.64L-0.64 6.36L0 7L0.64 7.64L7.64 0.64L7 0ZM0 7L-0.64 7.64L6.36 14.64L7 14L7.64 13.36L0.64 6.36L0 7Z" fill="#F6F8F9" stroke="none"/>
+    </g>
+  </g>
+</svg>
