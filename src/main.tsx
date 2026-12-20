@@ -21,12 +21,14 @@ function App() {
       const v = await res.json()
       if (i === seq.current) setData(v)
     } catch {
-      notify('Нет связи с локальным сервером')
+      if (i === seq.current) notify('Нет связи с сервером')
     }
   }
   useEffect(() => {
     refresh()
-    const id = setInterval(refresh, 3500)
+    const id = setInterval(() => {
+      if (!document.hidden) refresh()
+    }, 3500)
     window.addEventListener('focus', refresh)
     return () => {
       clearInterval(id)
@@ -46,9 +48,11 @@ function App() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     }).catch(() => {
-      throw Error('Нет связи с локальным сервером. Проверьте подключение и повторите попытку.')
+      throw Error('Нет связи с сервером. Проверьте подключение и повторите попытку.')
     })
-    const value = await res.json()
+    const value = await res.json().catch(() => {
+      throw Error('Сервер временно недоступен')
+    })
     await refresh()
     if (!res.ok) throw Error(value.error)
     return value

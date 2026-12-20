@@ -1,8 +1,9 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import { localStore } from './server/store'
 import { api } from './server/api'
 export default defineConfig(({ mode }) => {
-  const handler = api(loadEnv(mode, process.cwd(), 'DEMO_'), mode === 'test')
+  const handler = api(loadEnv(mode, process.cwd(), 'DEMO_'), localStore(mode === 'test'))
   return {
     plugins: [
       react(),

@@ -1,4 +1,4 @@
-import { add, today, venues, monday, type Booking, type State } from '../src/model'
+import { add, today, venues, monday, type Booking, type State } from '../src/model.ts'
 export function seed(): State {
   const d = today(),
     week = monday(d)
